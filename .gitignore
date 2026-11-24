@@ -3,6 +3,7 @@
 /dist/
 /.astro/
 /.cache/
+/tmp/
 *.tsbuildinfo
 
 # Local input material; the deployed portrait is public/images

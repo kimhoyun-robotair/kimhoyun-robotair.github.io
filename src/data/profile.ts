@@ -50,6 +50,7 @@ export const news: NewsItem[] = [
 
 export const publications = [
   {
+    category: 'major',
     title: 'MarsLab: A Martian Rover Simulator for Planetary Rover Autonomous Navigation',
     authors: ['Hoyun Kim', 'Beomsu Kim', 'Giseop Kim'],
     venue: 'International Conference on Space Robotics (iSpaRo)',
@@ -68,6 +69,7 @@ export const publications = [
     ],
   },
   {
+    category: 'major',
     title: 'Simulation for Planetary Robotic Perception and Autonomy: A Concise Survey of Recent Capabilities and Gaps',
     authors: ['Hoyun Kim', 'Giseop Kim'],
     venue: 'International Conference on Space Robotics (iSpaRo)',
@@ -80,6 +82,7 @@ export const publications = [
     links: [{ label: 'Paper', url: 'https://arxiv.org/abs/2609.34743' }],
   },
   {
+    category: 'minor',
     title: 'Simulation for Planetary Robotic Perception: A Concise Survey of Capabilities and Gaps',
     authors: ['Hoyun Kim', 'Giseop Kim'],
     venue: 'ICRA Workshop on Perceptual Challenges for Planetary Exploration',

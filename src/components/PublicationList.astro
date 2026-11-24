@@ -2,11 +2,13 @@
 import { profile, publications } from '../data/profile';
 interface Props {
   headingLevel?: 'h2' | 'h3';
+  category?: 'major' | 'minor';
 }
-const { headingLevel: Heading = 'h3' } = Astro.props;
+const { headingLevel: Heading = 'h3', category } = Astro.props;
+const papers = publications.filter((paper) => !category || paper.category === category);
 ---
 <div class="publications">
-  {publications.map((paper) => (
+  {papers.map((paper) => (
     <article class="publication">
       <a class="publication-thumb" href={paper.links[0].url}><img src={paper.image} alt={paper.alt} width={paper.imageWidth} height={paper.imageHeight} loading="lazy" /></a>
       <div>

@@ -90,6 +90,11 @@ p { margin: 0 0 16px; }
 .publication .text-links { margin-top: 12px; }
 .publication-thumb { border-radius: 5px; overflow: hidden; background: #fff; align-self: center; }
 .publication-thumb img { width: 100%; height: auto; object-fit: contain; }
+.research-notice { color: #000; font-size: 1.25rem; margin: 0 0 24px; }
+.research-categories { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.research-categories a { padding: 8px 16px; border-radius: 4px; font-size: var(--text-secondary); }
+.research-categories a:hover { background: var(--faint); text-decoration: none; }
+.research-categories a[aria-current="page"] { background: var(--faint); color: var(--ink); font-weight: 600; }
 .notes-intro { margin: 0; color: var(--muted); }
 .notes-link { display: inline-block; margin-top: 14px; font-size: var(--text-secondary); }
 .site-footer { max-width: 1056px; padding: 24px 32px 32px; margin: 0 auto; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; color: var(--muted); font-size: var(--text-label); }

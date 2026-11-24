@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import PublicationList from './PublicationList.astro';
+import { profile } from '../data/profile';
+
+interface Props { category: 'major' | 'minor'; }
+const { category } = Astro.props;
+const categories = [
+  { key: 'major', label: 'Major', url: '/research/' },
+  { key: 'minor', label: 'Minor', url: '/research/minor/' },
+] as const;
+---
+<Base title={category === 'major' ? 'Research' : 'Minor Publications · Research'} active="research" description="Publications by Hoyun Kim, grouped into major research papers and additional workshop and domestic conference papers.">
+  <div class="shell">
+    <header class="page-intro">
+      <p class="eyebrow">Publications</p>
+      <h1>Research</h1>
+      <p><strong>Major:</strong> Regular international conference papers and selected workshop papers.<br /><strong>Minor:</strong> Additional workshop and domestic conference papers.</p>
+      <div class="text-links"><a href={profile.scholar}>Google Scholar</a></div>
+      <nav class="research-categories" aria-label="Publication categories">
+        {categories.map(({ key, label, url }) => <a href={url} aria-current={category === key ? 'page' : undefined}>{label}</a>)}
+      </nav>
+    </header>
+    <div class="research-list"><PublicationList headingLevel="h2" category={category} /></div>
+  </div>
+</Base>

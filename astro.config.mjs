@@ -7,6 +7,8 @@ import remarkWikiLinks from './src/lib/remark-wiki-links.mjs';
 export default defineConfig({
   site: 'https://kimhoyun-robotair.github.io',
   output: 'static',
+  outDir: './tmp/dist',
+  cacheDir: './tmp/astro-cache',
   compressHTML: true,
   trailingSlash: 'always',
   markdown: {

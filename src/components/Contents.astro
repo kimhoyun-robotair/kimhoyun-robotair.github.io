@@ -2,8 +2,9 @@
 interface Props {
   headings: { depth: number; slug: string; text: string }[];
   subheadingSlugs?: string[];
+  lang?: 'ko' | 'en';
 }
-const { headings: allHeadings, subheadingSlugs = [] } = Astro.props;
+const { headings: allHeadings, subheadingSlugs = [], lang = 'en' } = Astro.props;
 const headings = allHeadings.filter((h) => h.depth === 2).map((heading) => {
   const start = allHeadings.indexOf(heading);
   const end = allHeadings.findIndex((h, i) => i > start && h.depth <= 2);
@@ -17,7 +18,7 @@ const headings = allHeadings.filter((h) => h.depth === 2).map((heading) => {
 {headings.length > 0 && (
     <details class="contents" open>
       <summary>On this page</summary>
-      <nav aria-label="Table of contents">
+      <nav aria-label="Table of contents" lang={lang}>
         {headings.map((h, i) => <div class="contents-section">
           <a href={`#${h.slug}`}><span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>{h.text}</a>
           {h.children.length > 0 && <ul class="contents-subsections">

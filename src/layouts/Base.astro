@@ -1,6 +1,7 @@
 ---
 import { profile } from '../data/profile';
 import '../styles/global.css';
+import { noteIndexUrl, type NoteLanguage } from '../lib/note-language';
 interface Props {
   title?: string;
   description?: string;
@@ -8,8 +9,10 @@ interface Props {
   active?: 'home' | 'research' | 'projects' | 'wiki';
   pageClass?: string;
   noindex?: boolean;
+  notesLang?: NoteLanguage;
+  alternates?: Partial<Record<NoteLanguage, string>>;
 }
-const { title, description = profile.description, image = profile.portrait, active = 'home', pageClass = '', noindex = false } = Astro.props;
+const { title, description = profile.description, image = profile.portrait, active = 'home', pageClass = '', noindex = false, notesLang = 'en', alternates = {} } = Astro.props;
 const pageTitle = title ? `${title} · ${profile.name}` : `${profile.name} · Robotics Research`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -23,6 +26,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="generator" content={Astro.generator} />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
+    {Object.entries(alternates).map(([language, url]) => <link rel="alternate" hreflang={language} href={new URL(url, Astro.site)} />)}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={pageTitle} />
@@ -41,7 +45,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
           <a href="/" aria-current={active === 'home' ? 'page' : undefined}>Home</a>
           <a href="/research/" aria-current={active === 'research' ? 'page' : undefined}>Research</a>
           <a href="/projects/" aria-current={active === 'projects' ? 'page' : undefined}>Projects</a>
-          <a href="/wiki/" aria-current={active === 'wiki' ? 'page' : undefined}>Research Notes</a>
+          <a href={noteIndexUrl(notesLang)} aria-current={active === 'wiki' ? 'page' : undefined}>Research Notes</a>
         </nav>
       </div>
     </header>

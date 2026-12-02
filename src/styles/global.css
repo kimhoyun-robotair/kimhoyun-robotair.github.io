@@ -195,6 +195,14 @@ p { margin: 0 0 16px; }
 .wiki-sidebar .sidebar-label { font-size: var(--text-label); letter-spacing: .1em; text-transform: uppercase; margin: 26px 0 10px; color: var(--muted); }
 .wiki-sidebar .topic-path { padding-left: 12px; border-left: 1px solid var(--line); color: var(--muted); line-height: 2; font-size: var(--text-meta); }
 .wiki-intro { margin-bottom: 30px; }
+.note-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; margin-bottom: 20px; }
+.note-toolbar .eyebrow, .note-toolbar .breadcrumb { margin: 0; }
+.note-language { display: inline-flex; gap: 4px; padding: 3px; border: 1px solid var(--line); border-radius: 6px; flex-shrink: 0; }
+.note-language a, .note-language span { padding: 5px 10px; border-radius: 3px; font-size: var(--text-label); color: var(--muted); }
+.note-language a:hover { background: var(--faint); text-decoration: none; }
+.note-language a[aria-current="page"] { color: var(--ink); background: var(--faint); font-weight: 650; }
+.note-language [aria-disabled="true"] { cursor: not-allowed; color: #767676; }
+.wiki-note:lang(ko), .wiki-article-head :lang(ko), .prose:lang(ko), .contents nav:lang(ko), .backlinks ul:lang(ko) { word-break: keep-all; overflow-wrap: anywhere; }
 .wiki-intro h1 { margin-bottom: 12px; font-size: 36px; }
 .wiki-intro > p { max-width: 580px; color: var(--muted); font-size: var(--text-body); }
 .search-controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }

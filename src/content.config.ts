@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
+import { noteTopics } from './data/note-topics';
 
 const projects = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
@@ -40,7 +41,7 @@ const wiki = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
-    topic: z.string(),
+    topic: z.enum(noteTopics.map((topic) => topic.id)),
     tags: z.array(z.string()).default([]),
     updated: z.coerce.date(),
     status: z.enum(['seed', 'growing', 'evergreen']).default('seed'),

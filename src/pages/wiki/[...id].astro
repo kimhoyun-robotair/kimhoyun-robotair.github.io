@@ -4,27 +4,43 @@ import type { CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Contents from '../../components/Contents.astro';
 import { getNotes, getBacklinks, formatDate, statusLabels } from '../../lib/content';
+import { findNoteTopic } from '../../data/note-topics';
+import NoteLanguageSwitch from '../../components/NoteLanguageSwitch.astro';
+import { noteIndexUrl, noteSlug, noteUrl, type NoteLanguage } from '../../lib/note-language';
 export async function getStaticPaths() {
-  return (await getNotes()).map((note) => ({ params: { id: note.id }, props: { note } }));
+  const notes = await getNotes();
+  return notes.map((note) => {
+    const languageUrls: Partial<Record<NoteLanguage, string>> = {};
+    for (const variant of notes.filter((entry) => noteSlug(entry.id) === noteSlug(note.id))) {
+      languageUrls[variant.data.lang] = noteUrl(variant.id);
+    }
+    return { params: { id: note.id.replace(/^en\//, '') }, props: { note, languageUrls } };
+  });
 }
-interface Props { note: CollectionEntry<'wiki'>; }
-const { note } = Astro.props;
+interface Props { note: CollectionEntry<'wiki'>; languageUrls: Partial<Record<NoteLanguage, string>>; }
+const { note, languageUrls } = Astro.props;
+const lang = note.data.lang;
+const indexUrl = noteIndexUrl(lang);
+const topic = findNoteTopic(note.data.topic)!;
 const { Content, headings } = await render(note);
 const backlinks = await getBacklinks(note.id);
 ---
-<Base title={note.data.title} description={note.data.description} active="wiki">
+<Base title={note.data.title} description={note.data.description} active="wiki" notesLang={lang} alternates={languageUrls}>
   <div class="article-shell">
-    <aside class="contents-sidebar"><a class="back-link" href="/wiki/">← Research Notes</a><Contents headings={headings} /></aside>
+    <aside class="contents-sidebar"><a class="back-link" href={indexUrl}>← Research Notes</a><Contents headings={headings} lang={lang} /></aside>
     <article class="article-main">
       <header class="wiki-article-head">
-        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/wiki/">Research Notes</a><span aria-hidden="true">/</span><a href={`/wiki/?topic=${encodeURIComponent(note.data.topic)}`}>{note.data.topic}</a></nav>
+        <div class="note-toolbar">
+          <nav class="breadcrumb" aria-label="Breadcrumb"><a href={indexUrl}>Research Notes</a><span aria-hidden="true">/</span><a href={`${indexUrl}?topic=${topic.id}`}>{topic.title}</a></nav>
+          <NoteLanguageSwitch lang={lang} urls={languageUrls} />
+        </div>
         <div class="note-meta"><span class="status">{statusLabels[note.data.status]}</span><span>Updated <time datetime={formatDate(note.data.updated)}>{formatDate(note.data.updated)}</time></span></div>
-        <h1>{note.data.title}</h1>
-        <p>{note.data.description}</p>
-        <div class="tags">{note.data.tags.map((tag) => <a class="tag" href={`/wiki/?tag=${encodeURIComponent(tag)}`}>{tag}</a>)}</div>
+        <h1 lang={lang}>{note.data.title}</h1>
+        <p lang={lang}>{note.data.description}</p>
+        <div class="tags" lang={lang}>{note.data.tags.map((tag) => <a class="tag" href={`${indexUrl}?tag=${encodeURIComponent(tag)}`}>{tag}</a>)}</div>
       </header>
-      <div class="prose"><Content /></div>
-      <section class="backlinks" aria-labelledby="backlinks-heading"><h2 id="backlinks-heading">Linked from</h2>{backlinks.length ? <ul>{backlinks.map((link) => <li><a href={`/wiki/${link.id}/`}>↗ {link.data.title}</a></li>)}</ul> : <p>No other notes link here yet.</p>}</section>
+      <div class="prose" lang={lang}><Content /></div>
+      <section class="backlinks" aria-labelledby="backlinks-heading"><h2 id="backlinks-heading">Linked from</h2>{backlinks.length ? <ul lang={lang}>{backlinks.map((link) => <li><a href={noteUrl(link.id)}>↗ {link.data.title}</a></li>)}</ul> : <p>No other notes link here yet.</p>}</section>
     </article>
   </div>
 </Base>

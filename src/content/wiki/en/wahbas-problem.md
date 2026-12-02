@@ -1,7 +1,8 @@
 ---
 title: Wahba’s problem and star-based attitude estimation
 description: Connecting observed star directions to a spacecraft’s orientation, and understanding where QUEST fits into the estimation pipeline.
-topic: Space robotics
+topic: space-robotics
+lang: en
 tags: [Star tracker, Attitude estimation, Fundamentals]
 updated: 2026-11-16
 status: growing

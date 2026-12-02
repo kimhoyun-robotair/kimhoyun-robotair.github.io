@@ -1,0 +1,14 @@
+---
+import { noteLanguages, type NoteLanguage } from '../lib/note-language';
+interface Props {
+  lang: NoteLanguage;
+  urls: Partial<Record<NoteLanguage, string>>;
+}
+const { lang, urls } = Astro.props;
+---
+<nav class="note-language" aria-label="Note language" lang="en">
+  {noteLanguages.map((language) => urls[language.id]
+    ? <a href={urls[language.id]} hreflang={language.id} data-note-language={language.id} aria-current={lang === language.id ? 'page' : undefined}>{language.label}</a>
+    : <span role="link" aria-disabled="true" title={`${language.name} version not available yet.`}>{language.label}</span>
+  )}
+</nav>

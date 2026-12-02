@@ -1,7 +1,8 @@
 ---
 title: A real-time star tracker sensor model
 description: Reading notes on attitude estimation, realistic sensor noise, and measurement outages for ground-based verification of on-orbit servicing.
-topic: Space robotics
+topic: space-robotics
+lang: en
 tags: [Star tracker, Sensor modeling, Attitude estimation, Paper notes]
 updated: 2026-11-16
 status: growing

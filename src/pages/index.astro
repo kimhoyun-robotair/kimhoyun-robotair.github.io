@@ -19,7 +19,6 @@ const projects = await getProjects();
           <a href={profile.scholar}>Google Scholar</a>
           <a href={profile.github}>GitHub</a>
           <a href={profile.linkedin}>LinkedIn</a>
-          <a href="/wiki/">Research Notes <span aria-hidden="true">↗</span></a>
         </div>
       </div>
       <figure class="profile-photo">
@@ -48,12 +47,6 @@ const projects = await getProjects();
     <section class="section" id="projects" aria-labelledby="projects-heading">
       <div class="section-heading"><h2 class="home-section-title" id="projects-heading">Projects</h2><a href="/projects/">View all projects <span aria-hidden="true">→</span></a></div>
       <ProjectGroups projects={projects} yearHeadingLevel="h3" />
-    </section>
-
-    <section class="section" id="notes" aria-labelledby="notes-heading">
-      <h2 class="home-section-title" id="notes-heading">Research Notes</h2>
-      <p class="notes-intro">I also keep notes on papers, concepts, and things I learn along the way.</p>
-      <a class="notes-link" href="/wiki/">Explore Research Notes <span aria-hidden="true">→</span></a>
     </section>
   </div>
 </Base>
